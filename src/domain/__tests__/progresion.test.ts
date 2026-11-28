@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { estadoDescarga, incrementoKg, seriesPorSesion, sugerencia } from '../progresion'
 import type { EjercicioPlanificado, Exercise, SetLog, WorkoutSession } from '../tipos'
+import { lbAKg } from '../unidades'
 
 const ej = (cambios: Partial<Exercise>): Exercise => ({
   id: 'x', nombre: 'X', grupoPrincipal: 'pecho', gruposSecundarios: [], equipo: 'gym', tipo: 'compuesto',
@@ -112,5 +113,21 @@ describe('estadoDescarga', () => {
     const h = [ses(1, [s(50, 8)]), ses(3, [s(50, 7)]), ses(5, [s(50, 6)])]
     expect(estadoDescarga(h, ['banca'], el(6))).toMatchObject({ recomendada: true, ejercicioId: 'banca' })
     expect(estadoDescarga(h, ['sentadilla'], el(6)).recomendada).toBe(false)
+  })
+})
+
+describe('sugerencia en libras', () => {
+  it('sube de 5 en 5 lb y lo dice en lb', () => {
+    const h = [sesion([s(lbAKg(100), 10), s(lbAKg(100), 10), s(lbAKg(100), 10)])]
+    const r = sugerencia(plan(), banca, h, false, true)
+    expect(r).toMatchObject({ tipo: 'subir', kg: lbAKg(105) })
+    expect(r.texto).toContain('105 lb')
+  })
+
+  it('baja un 10 % redondeado a 5 lb', () => {
+    const malas = () => sesion([s(lbAKg(100), 4), s(lbAKg(100), 4), s(lbAKg(100), 4)])
+    const r = sugerencia(plan(), banca, [malas(), malas()], false, true)
+    expect(r).toMatchObject({ tipo: 'bajar', kg: lbAKg(90) })
+    expect(r.texto).toContain('90 lb')
   })
 })

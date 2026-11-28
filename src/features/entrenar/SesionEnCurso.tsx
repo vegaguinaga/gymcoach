@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { descartarSesion, modificarSesion, terminarSesion } from '../../data/repos/sesiones'
-import { redondearKg } from '../../domain/unidades'
+import { kgALb, lbAKg, redondearKg, textoPeso } from '../../domain/unidades'
+import { alternarLb } from '../../data/repos/perfil'
+import { sugerencia as calcularSugerencia } from '../../domain/progresion'
 import { seriesCalentamiento } from '../../domain/calentamiento'
 import { conNotaEjercicio, MAX_NOTA, ultimaNota } from '../../domain/notas'
 import { opcionesDeCambio } from '../../domain/generador'
@@ -21,10 +23,12 @@ interface Props {
   historial: WorkoutSession[]
   /** Equipo del perfil: limita las opciones al cambiar un ejercicio */
   equipo: Equipo[]
+  /** ids de ejercicios que se registran en libras */
+  enLb: string[]
   alTerminar: (sesion: WorkoutSession) => void
 }
 
-export function SesionEnCurso({ sesion, ejercicios, historial, equipo, alTerminar }: Props) {
+export function SesionEnCurso({ sesion, ejercicios, historial, equipo, enLb, alTerminar }: Props) {
   const id = sesion.id as number
   // Ejercicio cuyo selector de cambio está abierto
   const [cambiando, setCambiando] = useState<string | null>(null)
@@ -38,12 +42,25 @@ export function SesionEnCurso({ sesion, ejercicios, historial, equipo, alTermina
   async function cambiar(viejoId: string, nuevo: Exercise) {
     await modificarSesion(id, (actual) => {
       const posicion = actual.ejercicios.findIndex((e) => e.ejercicioId === viejoId)
-      const r = cambiarEjercicioEnSesion(actual, posicion, nuevo, historial)
+      const r = cambiarEjercicioEnSesion(actual, posicion, nuevo, historial, enLb.includes(nuevo.id))
       return { ejercicios: r.ejercicios, series: r.series, sugerencias: r.sugerencias }
     })
     setCambiando(null)
   }
   usePantallaEncendida()
+
+  /** Cambia el ejercicio entre kg y lb y rehace el texto de la sugerencia en la nueva unidad. */
+  async function alternarUnidad(plan: EjercicioPlanificado) {
+    const aLb = !enLb.includes(plan.ejercicioId)
+    await alternarLb(plan.ejercicioId)
+    // En descarga el texto no lleva peso (y el plan ya viene con las series divididas): se deja igual
+    if (!sesion.sugerencias?.[plan.ejercicioId] || sesion.descarga) return
+    const { texto } = calcularSugerencia(plan, ejercicios.get(plan.ejercicioId), historial, false, aLb)
+    await modificarSesion(id, (a) => {
+      const previa = a.sugerencias?.[plan.ejercicioId]
+      return previa ? { sugerencias: { ...a.sugerencias, [plan.ejercicioId]: { ...previa, texto } } } : {}
+    })
+  }
 
   async function terminar() {
     const pendientes = sesion.series.filter((s) => !s.completada).length
@@ -82,6 +99,8 @@ export function SesionEnCurso({ sesion, ejercicios, historial, equipo, alTermina
             alAlternarCambio={() => setCambiando(cambiando === plan.ejercicioId ? null : plan.ejercicioId)}
             opciones={opciones}
             alCambiar={(nuevo) => cambiar(plan.ejercicioId, nuevo)}
+            enLb={enLb.includes(plan.ejercicioId)}
+            alAlternarLb={() => alternarUnidad(plan)}
           />
         ))}
         <button type="button" onClick={terminar} className="min-h-14 rounded-xl bg-lime-400 text-lg font-bold text-neutral-950">
@@ -118,6 +137,8 @@ function TarjetaEjercicio({
   alAlternarCambio,
   opciones,
   alCambiar,
+  enLb,
+  alAlternarLb,
 }: {
   id: number
   plan: EjercicioPlanificado
@@ -130,14 +151,20 @@ function TarjetaEjercicio({
   alAlternarCambio: () => void
   opciones: (ejercicio: Exercise) => Exercise[]
   alCambiar: (nuevo: Exercise) => void
+  enLb: boolean
+  alAlternarLb: () => void
 }) {
+  const [verRpe, setVerRpe] = useState(false)
   const propias = series.map((s, indice) => ({ s, indice })).filter(({ s }) => s.ejercicioId === plan.ejercicioId)
   const hechas = propias.filter(({ s }) => s.completada).length
   const pesoCorporal = ejercicio?.equipo === 'peso_corporal'
   const porTiempo = esPorTiempo(plan.ejercicioId)
   const pendiente = propias.find(({ s }) => !s.completada)
+  // Libras solo en ejercicios con carga de máquina, barra o mancuerna (no lastre ni segundos)
+  const conUnidad = !pesoCorporal && !porTiempo
+  const lb = conUnidad && enLb
   // Aproximación según el peso de la primera serie; solo antes de empezar el ejercicio
-  const calentamiento = hechas === 0 ? seriesCalentamiento(propias[0]?.s.kg ?? 0, ejercicio) : []
+  const calentamiento = hechas === 0 ? seriesCalentamiento(propias[0]?.s.kg ?? 0, ejercicio, lb) : []
 
   const cambiarSerie = (indice: number, cambios: Partial<SetLog>) =>
     modificarSesion(id, (actual) => ({
@@ -167,9 +194,22 @@ function TarjetaEjercicio({
           {sugerencia && <p className={`mt-1 text-sm font-medium ${COLOR_SUGERENCIA[sugerencia.tipo]}`}>{sugerencia.texto}</p>}
           {notaAnterior && !nota && <p className="mt-1 text-sm text-neutral-400">📝 La última vez: {notaAnterior}</p>}
         </div>
-        <span className={`shrink-0 text-sm ${hechas === propias.length ? 'text-lime-300' : 'text-neutral-400'}`}>
-          {hechas}/{propias.length}
-        </span>
+        <div className="flex shrink-0 flex-col items-end gap-1">
+          <span className={`text-sm ${hechas === propias.length ? 'text-lime-300' : 'text-neutral-400'}`}>
+            {hechas}/{propias.length}
+          </span>
+          {conUnidad && (
+            <button
+              type="button"
+              onClick={alAlternarLb}
+              aria-label={lb ? 'Peso en libras. Cambiar a kilos' : 'Peso en kilos. Cambiar a libras'}
+              className="flex min-h-11 items-center rounded-lg bg-neutral-800 px-1 text-sm font-semibold"
+            >
+              <span className={`rounded-md px-2 py-1 ${lb ? 'text-neutral-400' : 'bg-lime-400 text-neutral-950'}`}>kg</span>
+              <span className={`rounded-md px-2 py-1 ${lb ? 'bg-lime-400 text-neutral-950' : 'text-neutral-400'}`}>lb</span>
+            </button>
+          )}
+        </div>
       </header>
 
       {calentamiento.length > 0 && (
@@ -180,7 +220,7 @@ function TarjetaEjercicio({
           <ul className="pb-3 tabular-nums text-neutral-300">
             {calentamiento.map((c) => (
               <li key={c.kg}>
-                {c.kg} kg × {c.reps}
+                {textoPeso(c.kg, lb)} × {c.reps}
               </li>
             ))}
           </ul>
@@ -199,11 +239,20 @@ function TarjetaEjercicio({
 
       <div className="grid grid-cols-[1.5rem_1fr_1fr_4.5rem_2.75rem] items-center gap-2 text-xs text-neutral-400">
         <span>#</span>
-        <span>{pesoCorporal ? 'Lastre kg' : 'Kg'}</span>
+        <span>{pesoCorporal ? 'Lastre kg' : lb ? 'Lb' : 'Kg'}</span>
         <span>{porTiempo ? 'Seg' : 'Reps'}</span>
-        <span>RPE</span>
+        <button
+          type="button"
+          onClick={() => setVerRpe(!verRpe)}
+          aria-expanded={verRpe}
+          aria-label="Qué es el RPE"
+          className="-my-3 flex min-h-11 items-center gap-1 text-left"
+        >
+          RPE <span className="flex size-5 items-center justify-center rounded-full border border-neutral-500 text-[0.7rem]">?</span>
+        </button>
         <span className="sr-only">Hecha</span>
       </div>
+      {verRpe && <AyudaRpe objetivo={plan.rpe} />}
       <ul className="mt-1 flex flex-col gap-2">
         {propias.map(({ s, indice }) => (
           <li
@@ -212,10 +261,10 @@ function TarjetaEjercicio({
           >
             <span className="text-neutral-400">{s.serie}</span>
             <CampoNumero
-              etiqueta={`Kg, serie ${s.serie}`}
-              valor={s.kg}
+              etiqueta={`${lb ? 'Libras' : 'Kg'}, serie ${s.serie}`}
+              valor={lb ? kgALb(s.kg) : s.kg}
               decimales
-              alCambiar={(kg) => cambiarSerie(indice, { kg: redondearKg(kg) })}
+              alCambiar={(n) => cambiarSerie(indice, { kg: lb ? lbAKg(n) : redondearKg(n) })}
             />
             <CampoNumero
               etiqueta={`${porTiempo ? 'Segundos' : 'Reps'}, serie ${s.serie}`}
@@ -308,6 +357,28 @@ function TarjetaEjercicio({
         </div>
       )}
     </section>
+  )
+}
+
+/** Qué es el RPE, explicado con las reps que te quedaban. */
+function AyudaRpe({ objetivo }: { objetivo: number }) {
+  return (
+    <div className="my-2 rounded-lg bg-neutral-950/60 p-3 text-sm text-neutral-300">
+      <p>
+        <strong>RPE</strong> = cuánto te costó la serie. Piensa: ¿cuántas reps más podías hacer?
+      </p>
+      <ul className="mt-2 grid grid-cols-[2.5rem_1fr] gap-x-2 tabular-nums">
+        <li className="contents"><span className="font-semibold">10</span><span>ninguna más</span></li>
+        <li className="contents"><span className="font-semibold">9</span><span>te quedaba 1</span></li>
+        <li className="contents"><span className="font-semibold">8</span><span>te quedaban 2</span></li>
+        <li className="contents"><span className="font-semibold">7</span><span>te quedaban 3</span></li>
+        <li className="contents"><span className="font-semibold">6</span><span>fácil: 4 o más</span></li>
+      </ul>
+      <p className="mt-2 text-neutral-400">
+        Hoy apunta a RPE {objetivo} ({10 - objetivo === 1 ? '1 rep' : `${10 - objetivo} reps`} de sobra). Sirve para decidir cuándo subir el peso; si no lo
+        sabes, déjalo en –.
+      </p>
+    </div>
   )
 }
 

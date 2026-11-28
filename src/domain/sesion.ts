@@ -32,10 +32,14 @@ export function sugerenciasDia(
   historial: WorkoutSession[],
   ejercicios: Exercise[] = [],
   descarga = false,
+  enLb: string[] = [],
 ): Record<string, Sugerencia> {
   const porId = new Map(ejercicios.map((e) => [e.id, e]))
   return Object.fromEntries(
-    dia.ejercicios.map((plan) => [plan.ejercicioId, sugerencia(plan, porId.get(plan.ejercicioId), historial, descarga)]),
+    dia.ejercicios.map((plan) => [
+      plan.ejercicioId,
+      sugerencia(plan, porId.get(plan.ejercicioId), historial, descarga, enLb.includes(plan.ejercicioId)),
+    ]),
   )
 }
 
@@ -61,6 +65,8 @@ export interface OpcionesSesion {
   ejercicios?: Exercise[]
   descarga?: boolean
   ahora?: Date
+  /** ids de los ejercicios que se registran en libras */
+  enLb?: string[]
 }
 
 /** Crea una sesión nueva en curso para el día indicado de la rutina. */
@@ -68,10 +74,10 @@ export function nuevaSesion(
   rutina: Routine,
   diaIndice: number,
   historial: WorkoutSession[],
-  { ejercicios = [], descarga = false, ahora = new Date() }: OpcionesSesion = {},
+  { ejercicios = [], descarga = false, ahora = new Date(), enLb = [] }: OpcionesSesion = {},
 ): WorkoutSession {
   const dia = rutina.dias[diaIndice]
-  const sugerencias = sugerenciasDia(dia, historial, ejercicios, descarga)
+  const sugerencias = sugerenciasDia(dia, historial, ejercicios, descarga, enLb)
   return {
     fecha: ahora.toISOString(),
     estado: 'en_curso',
@@ -129,6 +135,7 @@ export function cambiarEjercicioEnSesion(
   posicion: number,
   nuevo: Exercise,
   historial: WorkoutSession[],
+  enLb = false,
 ): WorkoutSession {
   const viejo = sesion.ejercicios[posicion]
   if (!viejo || viejo.ejercicioId === nuevo.id || sesion.ejercicios.some((e) => e.ejercicioId === nuevo.id)) return sesion
@@ -141,6 +148,7 @@ export function cambiarEjercicioEnSesion(
     nuevo,
     historial,
     !!sesion.descarga,
+    enLb,
   )
   const seriesNuevo = sug.reps.map((reps, i): SetLog => ({ ejercicioId: nuevo.id, serie: i + 1, kg: sug.kg, reps, completada: false }))
 

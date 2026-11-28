@@ -3,7 +3,7 @@
 import { PASO_SEGUNDOS, esPorTiempo } from './medida'
 import { historialEjercicio } from './progreso'
 import type { EjercicioPlanificado, Exercise, SetLog, Sugerencia, WorkoutSession } from './tipos'
-import { redondearKg } from './unidades'
+import { PASO_LB, kgALb, lbAKg, redondearKg, textoPeso } from './unidades'
 
 const DIA_MS = 86_400_000
 /** Semanas sin descarga a partir de las cuales se recomienda una (regla: cada 4–6). */
@@ -42,6 +42,8 @@ export function sugerencia(
   ej: Exercise | undefined,
   historial: WorkoutSession[],
   descarga = false,
+  /** El ejercicio se registra en libras: sube de 5 en 5 lb y los textos van en lb */
+  enLb = false,
 ): Sugerencia {
   const n = descarga ? Math.ceil(plan.series / 2) : plan.series
   // Por tiempo, reps son segundos: se progresa de 5 en 5 s en lugar de 1 rep
@@ -70,8 +72,8 @@ export function sugerencia(
       const texto = porTiempo ? `↑ ¡Tope del rango! Suma ${paso} s o prueba una variante más difícil` : '↑ ¡Tope del rango! Suma 1 rep o prueba una variante más difícil'
       return { tipo: 'subir', kg: 0, reps: lista(n, (i) => repsPrevia(i) + paso), texto }
     }
-    const nuevo = redondearKg(kg + incrementoKg(ej))
-    return { tipo: 'subir', kg: nuevo, reps: lista(n, () => plan.repsMin), texto: `↑ Sube a ${nuevo} kg y vuelve a ${plan.repsMin} ${u}` }
+    const nuevo = enLb ? lbAKg(kgALb(kg) + PASO_LB) : redondearKg(kg + incrementoKg(ej))
+    return { tipo: 'subir', kg: nuevo, reps: lista(n, () => plan.repsMin), texto: `↑ Sube a ${textoPeso(nuevo, enLb)} y vuelve a ${plan.repsMin} ${u}` }
   }
 
   // Bajo el mínimo en más de la mitad de las series, 2 sesiones seguidas
@@ -80,8 +82,8 @@ export function sugerencia(
     if (sinLastre) {
       return { tipo: 'bajar', kg: 0, reps: lista(n, () => plan.repsMin), texto: '↓ Te está costando: prueba una variante más fácil' }
     }
-    const nuevo = aMedioKg(kg * 0.9)
-    return { tipo: 'bajar', kg: nuevo, reps: lista(n, () => plan.repsMin), texto: `↓ Baja a ${nuevo} kg (−10 %) para llegar a ${plan.repsMin} ${u}` }
+    const nuevo = enLb ? lbAKg(Math.round((kgALb(kg) * 0.9) / PASO_LB) * PASO_LB) : aMedioKg(kg * 0.9)
+    return { tipo: 'bajar', kg: nuevo, reps: lista(n, () => plan.repsMin), texto: `↓ Baja a ${textoPeso(nuevo, enLb)} (−10 %) para llegar a ${plan.repsMin} ${u}` }
   }
 
   return {

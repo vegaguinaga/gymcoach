@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { seriesCalentamiento } from '../calentamiento'
 import type { Exercise } from '../tipos'
+import { kgALb, lbAKg } from '../unidades'
 
 const ej = (cambios: Partial<Exercise>): Exercise => ({
   id: 'x', nombre: 'X', grupoPrincipal: 'cuadriceps', gruposSecundarios: [], equipo: 'gym', tipo: 'compuesto',
@@ -32,5 +33,12 @@ describe('seriesCalentamiento', () => {
     expect(seriesCalentamiento(50, ej({ tipo: 'accesorio' }))).toEqual([])
     expect(seriesCalentamiento(0, ej({ equipo: 'peso_corporal' }))).toEqual([])
     expect(seriesCalentamiento(50)).toEqual([])
+  })
+})
+
+describe('seriesCalentamiento en libras', () => {
+  it('redondea a 5 lb', () => {
+    // 200 lb de trabajo: 80, 120 y 160 lb
+    expect(seriesCalentamiento(lbAKg(200), ej({}), true).map((s) => kgALb(s.kg))).toEqual([80, 120, 160])
   })
 })

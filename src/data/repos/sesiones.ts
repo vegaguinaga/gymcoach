@@ -23,11 +23,12 @@ export function useUltimaSesion(): WorkoutSession | null | undefined {
  * Si ya había una sesión en curso, no crea otra.
  */
 export async function empezarSesion(rutina: Routine, diaIndice: number, descarga = false): Promise<void> {
-  await db.transaction('rw', db.sesiones, db.ejercicios, async () => {
+  await db.transaction('rw', db.sesiones, db.ejercicios, db.perfil, async () => {
     if (await db.sesiones.where('estado').equals('en_curso').count()) return
     const historial = await db.sesiones.where('estado').equals('terminada').toArray()
     const ejercicios = await db.ejercicios.toArray()
-    await db.sesiones.add(nuevaSesion(rutina, diaIndice, historial, { ejercicios, descarga }))
+    const enLb = (await db.perfil.get(1))?.ejerciciosEnLb
+    await db.sesiones.add(nuevaSesion(rutina, diaIndice, historial, { ejercicios, descarga, enLb }))
   })
 }
 

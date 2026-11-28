@@ -8,11 +8,27 @@ export function usePerfil(): Profile | null | undefined {
   return useLiveQuery(async () => (await db.perfil.get(1)) ?? null)
 }
 
-/** Guarda el perfil del formulario. `ultimaCopia` no se edita ahí: se conserva la guardada. */
+/** Guarda el perfil del formulario. `ultimaCopia` y `ejerciciosEnLb` no se editan ahí: se conservan los guardados. */
 export async function guardarPerfil(perfil: Profile): Promise<void> {
   await db.transaction('rw', db.perfil, async () => {
     const actual = await db.perfil.get(1)
-    await db.perfil.put({ ...perfil, ultimaCopia: actual?.ultimaCopia, actualizado: new Date().toISOString() })
+    await db.perfil.put({
+      ...perfil,
+      ultimaCopia: actual?.ultimaCopia,
+      ejerciciosEnLb: actual?.ejerciciosEnLb,
+      actualizado: new Date().toISOString(),
+    })
+  })
+}
+
+/** Cambia un ejercicio entre kg y lb. Sin perfil no hace nada (no se puede entrenar sin él). */
+export async function alternarLb(ejercicioId: string): Promise<void> {
+  await db.transaction('rw', db.perfil, async () => {
+    const actual = await db.perfil.get(1)
+    if (!actual) return
+    const lista = actual.ejerciciosEnLb ?? []
+    const ejerciciosEnLb = lista.includes(ejercicioId) ? lista.filter((id) => id !== ejercicioId) : [...lista, ejercicioId]
+    await db.perfil.update(1, { ejerciciosEnLb })
   })
 }
 

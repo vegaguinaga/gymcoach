@@ -50,6 +50,8 @@ export interface Profile {
   actualizado: string
   /** Última vez que se exportó (o importó) una copia de seguridad (ISO) */
   ultimaCopia?: string
+  /** ids de ejercicios cuya máquina marca libras: se escriben en lb y se guardan en kg */
+  ejerciciosEnLb?: string[]
 }
 
 export interface BodyWeightEntry {

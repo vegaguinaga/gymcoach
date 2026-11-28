@@ -39,6 +39,7 @@ export function PantallaEntrenar() {
         ejercicios={nombres}
         historial={historial}
         equipo={perfil?.equipo ?? []}
+        enLb={perfil?.ejerciciosEnLb ?? []}
         alTerminar={setTerminada}
       />
     )
