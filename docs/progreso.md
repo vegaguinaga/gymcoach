@@ -95,7 +95,11 @@
 - Primer test de dominio: `redondearKg` (`src/domain/unidades.ts`).
 - Build: JS inicial ≈ 69 KB gzip.
 
-## Siguiente: Fase 12
+## Fase 12 (en curso)
+- **Máquinas del gym del usuario** (2026-11-27): 19 ejercicios nuevos en `exercises.json` (62 en total), con fotos de free-exercise-db. Pecho: press inclinado en máquina, pec deck, press en polea. Espalda: remo en T, pullover en polea, jalón estrecho. Hombro: laterales en polea. Brazos: curl en polea, curl martillo en polea, tríceps con cuerda sobre la cabeza. Pierna: hack squat, curl femoral sentado, abductores (cuenta como glúteo), aductores (como cuádriceps), gemelos sentado, gemelos en prensa, patada de glúteo en polea, sentadilla en Smith. Core: silla romana (peso corporal, como dominadas). El generador no cambió: salen en «⇄ Cambiar» y «Añadir ejercicio».
+- Pendiente: registrar en **libras** (kg/lb por ejercicio, guardado en kg, +5 lb) y ayuda «?» del **RPE**.
+
+## Siguiente
 Por definir. El pago del gym y «Toca mañana» ya se probaron en un teléfono Android. Pendiente: probar la instalación y las pantallas nuevas en un teléfono real (iOS/Android), sobre todo el cronómetro de la plancha y el formulario de medidas. Revisar `npm audit` cuando salga una versión nueva de vite-plugin-pwa/workbox. Si se añaden más isométricos, solo hay que sumarlos a `EJERCICIOS_POR_TIEMPO` y a la biblioteca.
 
 ## Notas
