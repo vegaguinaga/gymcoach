@@ -7,12 +7,13 @@
     "equipo": "gym",
     "tipo": "compuesto",
     "instrucciones": [
-      "Acuéstate en el banco con los ojos bajo la barra y los pies firmes en el suelo.",
-      "Agarra la barra algo más ancho que los hombros y junta los omóplatos.",
-      "Baja la barra controlada hasta la parte baja del pecho.",
-      "Empuja hacia arriba hasta estirar los brazos sin despegar la espalda."
+      "Acuéstate con los ojos justo debajo de la barra y apoya los pies firmes en el suelo.",
+      "Agarra la barra un poco más ancho que los hombros, junta los omóplatos y saca pecho.",
+      "Saca la barra del soporte con los brazos estirados y colócala sobre los hombros.",
+      "Baja controlado hasta rozar la parte baja del pecho, con los codos a unos 45° del cuerpo.",
+      "Empuja hacia arriba y un poco hacia atrás hasta estirar los brazos, sin despegar glúteos ni hombros."
     ],
-    "erroresComunes": ["Rebotar la barra en el pecho", "Abrir los codos a 90°", "Levantar los glúteos del banco"],
+    "erroresComunes": ["Rebotar la barra en el pecho", "Abrir los codos a 90°", "Levantar los glúteos del banco", "Soltar los omóplatos al subir"],
     "alternativas": ["press_mancuernas", "flexiones"],
     "fotos": true
   },
@@ -24,11 +25,13 @@
     "equipo": "mancuernas",
     "tipo": "compuesto",
     "instrucciones": [
-      "Siéntate con las mancuernas sobre los muslos y recuéstate llevándolas al pecho.",
-      "Empuja hacia arriba hasta que casi se toquen sobre el pecho.",
-      "Baja lento hasta sentir estiramiento en el pecho, codos a unos 45°."
+      "Siéntate en el banco con una mancuerna apoyada en cada muslo.",
+      "Recuéstate y, con ayuda de las rodillas, lleva las mancuernas a los lados del pecho.",
+      "Junta los omóplatos y apoya bien los pies en el suelo.",
+      "Empuja hacia arriba hasta que las mancuernas casi se toquen sobre el pecho.",
+      "Baja lento hasta sentir estiramiento en el pecho, con los codos a unos 45°."
     ],
-    "erroresComunes": ["Bajar demasiado rápido", "Chocar las mancuernas arriba", "Arquear en exceso la espalda"],
+    "erroresComunes": ["Bajar demasiado rápido", "Chocar las mancuernas arriba", "Arquear en exceso la espalda", "Dejar caer las mancuernas al terminar en vez de apoyarlas en los muslos"],
     "alternativas": ["press_banca", "flexiones"],
     "fotos": true
   },
@@ -40,11 +43,13 @@
     "equipo": "mancuernas",
     "tipo": "compuesto",
     "instrucciones": [
-      "Pon el banco a 30–45° y apoya bien la espalda.",
-      "Empuja las mancuernas hacia arriba sobre la parte alta del pecho.",
-      "Baja controlado hasta la altura del pecho con los codos a 45°."
+      "Pon el respaldo del banco a 30–45° y siéntate con una mancuerna en cada muslo.",
+      "Recuéstate y lleva las mancuernas a la altura de la parte alta del pecho.",
+      "Junta los omóplatos y mantén la espalda apoyada en el respaldo.",
+      "Empuja hacia arriba hasta que las mancuernas queden sobre los hombros, casi juntas.",
+      "Baja controlado hasta sentir estiramiento en la parte alta del pecho."
     ],
-    "erroresComunes": ["Inclinar demasiado el banco (trabaja más hombro)", "Despegar la espalda del respaldo"],
+    "erroresComunes": ["Inclinar demasiado el banco (trabaja más el hombro)", "Despegar la espalda del respaldo", "Bajar sin control"],
     "alternativas": ["press_mancuernas", "flexiones"],
     "fotos": true
   },
@@ -56,12 +61,13 @@
     "equipo": "peso_corporal",
     "tipo": "compuesto",
     "instrucciones": [
-      "Apoya las manos algo más anchas que los hombros, cuerpo recto de cabeza a talones.",
-      "Baja el pecho hasta casi tocar el suelo con los codos a 45°.",
-      "Empuja el suelo hasta estirar los brazos.",
-      "Si cuesta, apoya las rodillas o las manos en un banco."
+      "Apoya las manos en el suelo algo más abiertas que los hombros y estira las piernas atrás.",
+      "Forma una línea recta de la cabeza a los talones: aprieta abdomen y glúteos.",
+      "Baja doblando los codos hacia atrás, a unos 45° del cuerpo.",
+      "Llega hasta que el pecho quede a pocos centímetros del suelo.",
+      "Empuja el suelo hasta estirar los brazos sin perder la línea recta."
     ],
-    "erroresComunes": ["Dejar caer la cadera", "Hacer medio recorrido", "Mirar hacia adelante tensando el cuello"],
+    "erroresComunes": ["Dejar caer la cadera", "Levantar mucho los glúteos", "Abrir los codos en cruz", "Hacer medio recorrido"],
     "alternativas": ["press_mancuernas", "press_banca"],
     "fotos": true
   },
@@ -73,11 +79,13 @@
     "equipo": "mancuernas",
     "tipo": "accesorio",
     "instrucciones": [
-      "Acostado en el banco, sube las mancuernas sobre el pecho con los codos un poco flexionados.",
-      "Abre los brazos en arco hasta sentir estiramiento en el pecho.",
-      "Vuelve a cerrar como si abrazaras un árbol."
+      "Acuéstate en el banco con las mancuernas sobre el pecho y las palmas enfrentadas.",
+      "Dobla un poco los codos y mantén ese ángulo durante todo el movimiento.",
+      "Abre los brazos en arco hacia los lados, como si abrazaras un árbol grande.",
+      "Baja hasta sentir estiramiento en el pecho, sin pasar la línea de los hombros.",
+      "Vuelve por el mismo arco apretando el pecho hasta juntar las mancuernas arriba."
     ],
-    "erroresComunes": ["Estirar del todo los codos", "Bajar demasiado y forzar el hombro"],
+    "erroresComunes": ["Estirar del todo los codos", "Bajar demasiado y forzar el hombro", "Convertirlo en un press doblando y estirando los codos"],
     "alternativas": ["cruce_poleas"],
     "fotos": true
   },
@@ -89,11 +97,13 @@
     "equipo": "gym",
     "tipo": "accesorio",
     "instrucciones": [
-      "Pon las poleas altas, toma un agarre en cada mano y da un paso adelante.",
-      "Con el torso algo inclinado, junta las manos delante de la cadera en arco.",
-      "Regresa lento hasta sentir estiramiento en el pecho."
+      "Pon las poleas altas y agarra un estribo con cada mano.",
+      "Da un paso al frente, con un pie adelantado y el torso un poco inclinado.",
+      "Con los codos un poco doblados, empieza con los brazos abiertos a los lados.",
+      "Junta las manos hacia abajo y al frente, a la altura del ombligo, apretando el pecho.",
+      "Vuelve despacio a la posición abierta sin dejar que el peso te tire de los brazos."
     ],
-    "erroresComunes": ["Usar impulso del cuerpo", "Doblar y estirar los codos en cada repetición"],
+    "erroresComunes": ["Usar demasiado peso y mover el cuerpo", "Doblar y estirar los codos en cada repetición", "Volver demasiado rápido"],
     "alternativas": ["aperturas_mancuernas"],
     "fotos": true
   },
@@ -105,11 +115,13 @@
     "equipo": "peso_corporal",
     "tipo": "compuesto",
     "instrucciones": [
-      "Sujétate en las paralelas con los brazos estirados.",
-      "Baja flexionando los codos hasta que los brazos queden paralelos al suelo.",
-      "Empuja hasta estirar los brazos sin bloquear de golpe."
+      "Agárrate a las paralelas y súbete con los brazos estirados.",
+      "Inclina un poco el torso hacia delante y cruza los pies si te resulta cómodo.",
+      "Baja doblando los codos, que van hacia atrás, de forma controlada.",
+      "Para cuando los hombros queden a la altura de los codos o un poco más abajo, sin dolor.",
+      "Empuja hasta estirar los brazos sin bloquear los codos de golpe."
     ],
-    "erroresComunes": ["Bajar demasiado y forzar el hombro", "Encoger los hombros hacia las orejas"],
+    "erroresComunes": ["Bajar demasiado y forzar los hombros", "Encoger los hombros hacia las orejas", "Balancear las piernas para subir"],
     "alternativas": ["fondos_banco", "extension_polea"],
     "fotos": true
   },
@@ -121,12 +133,13 @@
     "equipo": "peso_corporal",
     "tipo": "compuesto",
     "instrucciones": [
-      "Cuélgate de la barra con agarre algo más ancho que los hombros.",
-      "Baja los hombros y tira hasta pasar la barbilla sobre la barra.",
-      "Baja controlado hasta estirar los brazos.",
-      "Si aún no puedes, usa una banda elástica o haz solo la bajada lenta."
+      "Cuélgate de la barra con las palmas hacia delante, un poco más abiertas que los hombros.",
+      "Baja los hombros (aléjalos de las orejas) y aprieta el abdomen.",
+      "Tira llevando los codos hacia abajo y hacia los costados.",
+      "Sube hasta que la barbilla pase por encima de la barra.",
+      "Baja controlado hasta estirar los brazos casi del todo."
     ],
-    "erroresComunes": ["Balancearse", "Hacer medio recorrido", "Subir los hombros a las orejas"],
+    "erroresComunes": ["Balancearse o patear para subir", "Hacer medio recorrido", "Encoger los hombros arriba", "Dejarse caer de golpe"],
     "alternativas": ["jalon_pecho", "remo_invertido"],
     "fotos": true
   },
@@ -138,11 +151,13 @@
     "equipo": "gym",
     "tipo": "compuesto",
     "instrucciones": [
-      "Siéntate con los muslos bajo los rodillos y agarra la barra ancha.",
-      "Saca el pecho y tira la barra hasta la parte alta del pecho.",
-      "Sube controlado hasta estirar los brazos."
+      "Ajusta el rodillo para que los muslos queden bien sujetos y siéntate.",
+      "Agarra la barra un poco más ancho que los hombros, con las palmas hacia delante.",
+      "Inclínate un poco hacia atrás y saca pecho.",
+      "Tira de la barra hacia la parte alta del pecho llevando los codos abajo y atrás.",
+      "Sube despacio hasta estirar los brazos, sin que el peso te levante los hombros."
     ],
-    "erroresComunes": ["Tirar detrás de la nuca", "Echarse muy atrás para usar impulso"],
+    "erroresComunes": ["Llevar la barra detrás de la nuca", "Echarse muy atrás para mover el peso", "Tirar solo con los brazos"],
     "alternativas": ["dominadas", "remo_mancuerna"],
     "fotos": true
   },
@@ -154,11 +169,13 @@
     "equipo": "gym",
     "tipo": "compuesto",
     "instrucciones": [
-      "Con la barra en las manos, inclina el torso unos 45° con la espalda recta.",
-      "Tira la barra hacia el ombligo juntando los omóplatos.",
-      "Baja controlado sin perder la postura."
+      "De pie, agarra la barra con las manos al ancho de los hombros.",
+      "Dobla un poco las rodillas e inclina el torso hacia delante, con la espalda recta.",
+      "Deja que la barra cuelgue con los brazos estirados, cerca de las piernas.",
+      "Tira de la barra hacia el ombligo juntando los omóplatos.",
+      "Bájala controlada sin cambiar la inclinación del torso."
     ],
-    "erroresComunes": ["Redondear la espalda", "Levantar el torso para usar impulso"],
+    "erroresComunes": ["Redondear la espalda", "Levantar el torso para ayudarte", "Tirar con impulso de la cadera"],
     "alternativas": ["remo_mancuerna", "remo_polea"],
     "fotos": true
   },
@@ -170,11 +187,13 @@
     "equipo": "mancuernas",
     "tipo": "compuesto",
     "instrucciones": [
-      "Apoya una rodilla y una mano en el banco, espalda recta.",
-      "Tira la mancuerna hacia la cadera llevando el codo atrás.",
-      "Baja hasta estirar el brazo y repite; luego cambia de lado."
+      "Apoya la rodilla y la mano del mismo lado en un banco.",
+      "Deja la espalda recta y paralela al suelo, con la otra pierna apoyada en el suelo.",
+      "Coge la mancuerna con el brazo estirado bajo el hombro.",
+      "Tira llevando el codo hacia la cadera, pegado al cuerpo.",
+      "Baja controlado hasta estirar el brazo y repite; luego cambia de lado."
     ],
-    "erroresComunes": ["Girar el torso", "Tirar con el bíceps en vez de con la espalda"],
+    "erroresComunes": ["Girar el torso para subir el peso", "Tirar hacia el pecho en vez de hacia la cadera", "Redondear la espalda"],
     "alternativas": ["remo_barra", "remo_invertido"],
     "fotos": true
   },
@@ -186,11 +205,13 @@
     "equipo": "gym",
     "tipo": "compuesto",
     "instrucciones": [
-      "Siéntate con los pies apoyados y las rodillas algo flexionadas.",
-      "Con el torso erguido, tira el agarre hacia el abdomen.",
-      "Junta los omóplatos un segundo y regresa estirando los brazos."
+      "Siéntate con los pies en los apoyos y las rodillas un poco dobladas.",
+      "Agarra el agarre con los brazos estirados y la espalda recta.",
+      "Saca pecho y baja los hombros antes de tirar.",
+      "Tira hacia el ombligo juntando los omóplatos, con los codos pegados.",
+      "Vuelve despacio estirando los brazos sin inclinarte demasiado hacia delante."
     ],
-    "erroresComunes": ["Balancear el torso adelante y atrás", "Encoger los hombros"],
+    "erroresComunes": ["Balancear el torso adelante y atrás", "Encoger los hombros", "Redondear la espalda al volver"],
     "alternativas": ["remo_mancuerna", "remo_barra"],
     "fotos": true
   },
@@ -202,11 +223,13 @@
     "equipo": "peso_corporal",
     "tipo": "compuesto",
     "instrucciones": [
-      "Cuélgate bajo una barra baja o una mesa firme, cuerpo recto.",
-      "Tira el pecho hacia la barra juntando los omóplatos.",
-      "Baja controlado. Más fácil cuanto más vertical estés."
+      "Ponte bajo una barra firme a la altura de la cintura (o una mesa resistente).",
+      "Agárrala con las manos al ancho de los hombros y estira el cuerpo, talones en el suelo.",
+      "Mantén el cuerpo recto como en una plancha.",
+      "Tira hasta que el pecho toque o casi toque la barra, juntando los omóplatos.",
+      "Baja controlado hasta estirar los brazos. Cuanto más vertical estés, más fácil."
     ],
-    "erroresComunes": ["Dejar caer la cadera", "No completar el recorrido"],
+    "erroresComunes": ["Dejar caer la cadera", "Mover solo la cabeza hacia la barra", "Bajar de golpe"],
     "alternativas": ["remo_mancuerna", "dominadas"],
     "fotos": true
   },
@@ -218,12 +241,13 @@
     "equipo": "gym",
     "tipo": "compuesto",
     "instrucciones": [
-      "Pies a la anchura de la cadera, barra sobre el medio del pie.",
-      "Agarra la barra, baja la cadera, pecho arriba y espalda recta.",
-      "Empuja el suelo con las piernas y extiende la cadera con la barra pegada al cuerpo.",
-      "Baja llevando la cadera atrás, sin redondear la espalda."
+      "Ponte con los pies al ancho de la cadera y la barra sobre la mitad del pie.",
+      "Agáchate y agarra la barra justo por fuera de las piernas.",
+      "Baja la cadera, saca pecho y deja la espalda recta; la barra toca las espinillas.",
+      "Empuja el suelo con las piernas y sube con la barra pegada al cuerpo hasta quedar erguido.",
+      "Baja llevando la cadera atrás primero y luego doblando las rodillas, sin redondear la espalda."
     ],
-    "erroresComunes": ["Redondear la espalda baja", "Alejar la barra del cuerpo", "Hiperextender arriba"],
+    "erroresComunes": ["Redondear la espalda", "Alejar la barra del cuerpo", "Subir la cadera antes que el pecho", "Echarse hacia atrás arriba"],
     "alternativas": ["peso_muerto_rumano", "rumano_mancuernas"],
     "fotos": true
   },
@@ -235,11 +259,13 @@
     "equipo": "gym",
     "tipo": "compuesto",
     "instrucciones": [
-      "De pie, barra sobre la parte alta del pecho, agarre a la anchura de hombros.",
-      "Aprieta glúteos y abdomen y empuja la barra sobre la cabeza.",
-      "Baja controlado hasta la clavícula."
+      "De pie, coge la barra a la altura de los hombros con las manos algo más abiertas que ellos.",
+      "Aprieta glúteos y abdomen para no arquear la espalda.",
+      "Empuja la barra hacia arriba apartando un poco la cabeza para que pase.",
+      "Termina con la barra sobre la cabeza y los brazos estirados; mete la cabeza debajo.",
+      "Baja controlado hasta la parte alta del pecho."
     ],
-    "erroresComunes": ["Arquear la espalda baja", "Empujar la barra hacia adelante en vez de arriba"],
+    "erroresComunes": ["Arquear mucho la zona lumbar", "Empujar la barra hacia delante en vez de vertical", "Ayudarse con las piernas"],
     "alternativas": ["press_hombro_mancuernas", "pike_pushup"],
     "fotos": true
   },
@@ -251,11 +277,13 @@
     "equipo": "mancuernas",
     "tipo": "compuesto",
     "instrucciones": [
-      "Sentado con respaldo, mancuernas a la altura de las orejas.",
-      "Empuja hacia arriba hasta casi estirar los brazos.",
-      "Baja controlado a la altura de las orejas."
+      "Siéntate en un banco con respaldo vertical o quédate de pie.",
+      "Sube las mancuernas a la altura de los hombros, con las palmas hacia delante.",
+      "Aprieta el abdomen y apoya bien la espalda.",
+      "Empuja hacia arriba hasta casi juntar las mancuernas sobre la cabeza.",
+      "Baja controlado hasta que las mancuernas queden a la altura de las orejas."
     ],
-    "erroresComunes": ["Despegar la espalda del respaldo", "Bajar solo la mitad"],
+    "erroresComunes": ["Arquear la espalda", "Chocar las mancuernas arriba", "Bajar solo la mitad del recorrido"],
     "alternativas": ["press_militar", "pike_pushup"],
     "fotos": true
   },
@@ -267,11 +295,13 @@
     "equipo": "peso_corporal",
     "tipo": "compuesto",
     "instrucciones": [
-      "Ponte en V invertida con la cadera alta y las manos al ancho de hombros.",
-      "Flexiona los codos llevando la cabeza hacia el suelo, entre las manos.",
-      "Empuja hasta estirar los brazos."
+      "Ponte en posición de flexión y camina con los pies hacia las manos.",
+      "Sube la cadera hasta formar una V invertida, con las piernas lo más estiradas posible.",
+      "Deja la cabeza entre los brazos mirando hacia los pies.",
+      "Dobla los codos y baja la coronilla hacia el suelo, delante de las manos.",
+      "Empuja hasta estirar los brazos manteniendo la cadera arriba."
     ],
-    "erroresComunes": ["Bajar la cadera y convertirlo en flexión normal", "Abrir mucho los codos"],
+    "erroresComunes": ["Bajar la cadera y convertirlo en una flexión normal", "Abrir los codos hacia los lados", "Golpear la cabeza contra el suelo"],
     "alternativas": ["press_hombro_mancuernas", "press_militar"]
   },
   {
@@ -282,11 +312,13 @@
     "equipo": "mancuernas",
     "tipo": "accesorio",
     "instrucciones": [
-      "De pie, mancuernas a los lados y codos un poco flexionados.",
-      "Sube los brazos hacia los lados hasta la altura de los hombros.",
-      "Baja lento, sin dejar caer."
+      "De pie, con una mancuerna en cada mano a los lados del cuerpo.",
+      "Dobla un poco los codos e inclina el torso ligeramente hacia delante.",
+      "Sube los brazos hacia los lados, guiando con los codos.",
+      "Para cuando las manos lleguen a la altura de los hombros.",
+      "Baja despacio, sin dejar caer las mancuernas."
     ],
-    "erroresComunes": ["Usar demasiado peso y balancearse", "Subir por encima de los hombros encogiéndolos"],
+    "erroresComunes": ["Usar impulso del cuerpo", "Subir por encima de los hombros", "Encoger los hombros hacia las orejas"],
     "alternativas": ["face_pull"],
     "fotos": true
   },
@@ -298,11 +330,13 @@
     "equipo": "mancuernas",
     "tipo": "accesorio",
     "instrucciones": [
-      "Inclina el torso hacia adelante con la espalda recta y mancuernas colgando.",
-      "Abre los brazos hacia los lados juntando los omóplatos.",
-      "Baja controlado."
+      "Siéntate al borde del banco o ponte de pie con el torso inclinado casi paralelo al suelo.",
+      "Deja colgar las mancuernas bajo el pecho con las palmas enfrentadas.",
+      "Con los codos un poco doblados, abre los brazos hacia los lados.",
+      "Sube hasta que los brazos queden a la altura del torso, apretando la parte trasera del hombro.",
+      "Baja controlado sin levantar el torso."
     ],
-    "erroresComunes": ["Usar impulso del torso", "Doblar mucho los codos y convertirlo en remo"],
+    "erroresComunes": ["Levantar el torso al subir", "Juntar los omóplatos y convertirlo en un remo", "Usar demasiado peso"],
     "alternativas": ["face_pull"],
     "fotos": true
   },
@@ -314,11 +348,13 @@
     "equipo": "gym",
     "tipo": "accesorio",
     "instrucciones": [
-      "Polea a la altura de la cara con la cuerda.",
-      "Tira la cuerda hacia la frente separando las manos y llevando los codos altos.",
-      "Regresa lento hasta estirar los brazos."
+      "Pon la polea a la altura de la cara con la cuerda.",
+      "Agarra la cuerda con las palmas hacia abajo y da un paso atrás.",
+      "Tira de la cuerda hacia la cara separando las manos a los lados de las orejas.",
+      "Al final, los codos quedan altos y las manos giran hacia atrás.",
+      "Vuelve despacio estirando los brazos."
     ],
-    "erroresComunes": ["Tirar hacia el pecho", "Echarse hacia atrás"],
+    "erroresComunes": ["Tirar con los codos bajos", "Echar el cuerpo hacia atrás", "Usar demasiado peso"],
     "alternativas": ["pajaros"],
     "fotos": true
   },
@@ -330,11 +366,13 @@
     "equipo": "gym",
     "tipo": "accesorio",
     "instrucciones": [
-      "De pie, barra con agarre por debajo a la anchura de hombros.",
-      "Sube la barra flexionando los codos, sin moverlos del costado.",
-      "Baja lento hasta estirar los brazos."
+      "De pie, coge la barra con las palmas hacia delante al ancho de los hombros.",
+      "Pega los codos a los costados y no los muevas.",
+      "Sube la barra doblando los codos hasta la altura del pecho.",
+      "Aprieta el bíceps arriba un instante.",
+      "Baja despacio hasta estirar los brazos casi del todo."
     ],
-    "erroresComunes": ["Balancear el cuerpo", "Adelantar los codos"],
+    "erroresComunes": ["Balancear el cuerpo", "Adelantar los codos", "Bajar solo la mitad"],
     "alternativas": ["curl_mancuernas", "curl_martillo"],
     "fotos": true
   },
@@ -346,11 +384,13 @@
     "equipo": "mancuernas",
     "tipo": "accesorio",
     "instrucciones": [
-      "De pie o sentado, mancuernas a los lados con las palmas al frente.",
-      "Sube flexionando los codos sin moverlos.",
-      "Baja lento hasta estirar."
+      "De pie o sentado, con una mancuerna en cada mano y los brazos estirados.",
+      "Pega los codos al cuerpo.",
+      "Sube la mancuerna girando la muñeca para que la palma mire hacia ti.",
+      "Aprieta arriba un instante.",
+      "Baja despacio. Puedes alternar brazos o hacerlo con los dos a la vez."
     ],
-    "erroresComunes": ["Balancear el cuerpo", "Bajar sin control"],
+    "erroresComunes": ["Balancear el cuerpo", "Mover los codos hacia delante", "Bajar de golpe"],
     "alternativas": ["curl_barra", "curl_martillo"],
     "fotos": true
   },
@@ -361,8 +401,14 @@
     "gruposSecundarios": [],
     "equipo": "mancuernas",
     "tipo": "accesorio",
-    "instrucciones": ["Mancuernas a los lados con las palmas mirándose entre sí.", "Sube flexionando los codos manteniendo ese agarre.", "Baja lento."],
-    "erroresComunes": ["Mover los codos hacia adelante", "Usar impulso"],
+    "instrucciones": [
+      "De pie, con una mancuerna en cada mano y las palmas mirando hacia el cuerpo.",
+      "Pega los codos a los costados.",
+      "Sube la mancuerna sin girar la muñeca, como si dieras un martillazo.",
+      "Para cuando la mancuerna llegue cerca del hombro.",
+      "Baja despacio hasta estirar el brazo."
+    ],
+    "erroresComunes": ["Balancear el cuerpo", "Separar los codos del cuerpo", "Girar la muñeca"],
     "alternativas": ["curl_mancuernas", "curl_barra"],
     "fotos": true
   },
@@ -374,11 +420,13 @@
     "equipo": "gym",
     "tipo": "accesorio",
     "instrucciones": [
-      "Frente a la polea alta, agarra la cuerda o barra con los codos pegados al cuerpo.",
-      "Empuja hacia abajo hasta estirar los brazos.",
-      "Sube controlado sin separar los codos."
+      "Ponte de frente a la polea alta con la barra o la cuerda.",
+      "Pega los codos a los costados e inclina el torso un poco hacia delante.",
+      "Empuja hacia abajo hasta estirar los brazos del todo.",
+      "Aprieta el tríceps abajo un instante.",
+      "Sube despacio hasta que los antebrazos queden paralelos al suelo, sin mover los codos."
     ],
-    "erroresComunes": ["Separar los codos del cuerpo", "Inclinarse encima para empujar con el peso"],
+    "erroresComunes": ["Separar los codos del cuerpo", "Echar el cuerpo encima del peso", "Subir demasiado y mover el hombro"],
     "alternativas": ["press_frances", "fondos_banco"],
     "fotos": true
   },
@@ -390,11 +438,13 @@
     "equipo": "mancuernas",
     "tipo": "accesorio",
     "instrucciones": [
-      "Acostado en el banco, mancuernas sobre el pecho con las palmas enfrentadas.",
-      "Flexiona solo los codos llevando las mancuernas junto a la cabeza.",
-      "Estira los brazos volviendo arriba."
+      "Acuéstate en el banco con una mancuerna en cada mano y los brazos estirados sobre el pecho.",
+      "Gira las palmas para que se miren entre sí.",
+      "Sin mover los codos, dóblalos y baja las mancuernas a los lados de la cabeza.",
+      "Para cuando sientas estiramiento en el tríceps.",
+      "Estira los brazos hasta la posición inicial."
     ],
-    "erroresComunes": ["Mover los hombros", "Abrir los codos"],
+    "erroresComunes": ["Abrir los codos hacia los lados", "Mover los hombros y convertirlo en un press", "Bajar sin control cerca de la cara"],
     "alternativas": ["extension_polea", "fondos_banco"],
     "fotos": true
   },
@@ -406,11 +456,13 @@
     "equipo": "peso_corporal",
     "tipo": "accesorio",
     "instrucciones": [
-      "Apoya las manos en el borde de un banco detrás de ti y las piernas al frente.",
-      "Baja flexionando los codos hasta unos 90°.",
-      "Empuja hasta estirar los brazos. Flexiona las rodillas para hacerlo más fácil."
+      "Siéntate al borde de un banco y apoya las manos a los lados de la cadera.",
+      "Adelanta los pies y saca los glúteos del banco.",
+      "Baja doblando los codos hacia atrás, con la espalda cerca del banco.",
+      "Para cuando los brazos formen unos 90°.",
+      "Empuja hasta estirar los brazos. Con las rodillas dobladas es más fácil."
     ],
-    "erroresComunes": ["Bajar demasiado", "Alejar la espalda del banco"],
+    "erroresComunes": ["Bajar demasiado y forzar los hombros", "Separar la espalda del banco", "Abrir los codos hacia los lados"],
     "alternativas": ["extension_polea", "press_frances"],
     "fotos": true
   },
@@ -422,12 +474,13 @@
     "equipo": "gym",
     "tipo": "compuesto",
     "instrucciones": [
-      "Barra sobre la parte alta de la espalda, pies al ancho de hombros.",
-      "Respira, aprieta el abdomen y baja llevando la cadera atrás y abajo.",
-      "Baja hasta que el muslo quede paralelo al suelo o lo que permita tu movilidad.",
-      "Sube empujando el suelo con todo el pie."
+      "Coloca la barra sobre la parte alta de la espalda (no en el cuello) y agárrala firme.",
+      "Saca la barra, da dos pasos atrás y abre los pies al ancho de los hombros, puntas un poco hacia fuera.",
+      "Toma aire, aprieta el abdomen y baja llevando la cadera atrás y abajo.",
+      "Baja hasta que el muslo quede paralelo al suelo o un poco más, con las rodillas en la línea de los pies.",
+      "Sube empujando el suelo con todo el pie, con el pecho alto."
     ],
-    "erroresComunes": ["Juntar las rodillas hacia adentro", "Levantar los talones", "Redondear la espalda"],
+    "erroresComunes": ["Juntar las rodillas al subir", "Levantar los talones", "Redondear la espalda", "Inclinarse demasiado hacia delante"],
     "alternativas": ["sentadilla_goblet", "prensa"],
     "fotos": true
   },
@@ -439,11 +492,13 @@
     "equipo": "mancuernas",
     "tipo": "compuesto",
     "instrucciones": [
-      "Sujeta una mancuerna vertical pegada al pecho.",
-      "Baja con el torso erguido y los codos entre las rodillas.",
-      "Sube empujando con todo el pie."
+      "Sujeta una mancuerna en vertical contra el pecho con las dos manos.",
+      "Abre los pies al ancho de los hombros con las puntas un poco hacia fuera.",
+      "Baja como si te sentaras entre los talones, con el pecho alto.",
+      "Deja que los codos pasen por dentro de las rodillas en la parte baja.",
+      "Sube empujando el suelo con todo el pie."
     ],
-    "erroresComunes": ["Inclinar el torso hacia adelante", "Rodillas hacia adentro"],
+    "erroresComunes": ["Juntar las rodillas", "Levantar los talones", "Separar la mancuerna del pecho"],
     "alternativas": ["sentadilla", "sentadilla_peso_corporal"],
     "fotos": true
   },
@@ -455,11 +510,13 @@
     "equipo": "peso_corporal",
     "tipo": "compuesto",
     "instrucciones": [
-      "Pies al ancho de hombros, brazos al frente para equilibrarte.",
-      "Baja llevando la cadera atrás hasta que el muslo quede paralelo.",
-      "Sube empujando con todo el pie."
+      "De pie, con los pies al ancho de los hombros y las puntas un poco hacia fuera.",
+      "Estira los brazos al frente para equilibrarte.",
+      "Baja llevando la cadera atrás como si te sentaras en una silla.",
+      "Baja hasta que el muslo quede paralelo al suelo, con el pecho alto.",
+      "Sube empujando el suelo con todo el pie."
     ],
-    "erroresComunes": ["Levantar los talones", "Rodillas hacia adentro"],
+    "erroresComunes": ["Juntar las rodillas", "Levantar los talones", "Doblar la espalda hacia delante"],
     "alternativas": ["sentadilla_goblet", "zancadas"],
     "fotos": true
   },
@@ -471,11 +528,13 @@
     "equipo": "gym",
     "tipo": "compuesto",
     "instrucciones": [
-      "Siéntate con la espalda apoyada y los pies al ancho de hombros en la plataforma.",
-      "Quita los seguros y baja flexionando las rodillas hacia el pecho.",
-      "Empuja sin bloquear las rodillas arriba."
+      "Siéntate con la espalda y la cadera bien apoyadas en el respaldo.",
+      "Pon los pies en la plataforma al ancho de los hombros.",
+      "Quita los seguros y baja la plataforma doblando las rodillas.",
+      "Baja hasta que las rodillas formen unos 90°, sin que la cadera se despegue del asiento.",
+      "Empuja con todo el pie hasta casi estirar las piernas, sin bloquear las rodillas."
     ],
-    "erroresComunes": ["Despegar la cadera del asiento al bajar", "Bloquear las rodillas"],
+    "erroresComunes": ["Bloquear las rodillas arriba", "Despegar la cadera del asiento", "Juntar las rodillas al empujar"],
     "alternativas": ["sentadilla", "sentadilla_goblet"],
     "fotos": true
   },
@@ -487,11 +546,13 @@
     "equipo": "mancuernas",
     "tipo": "compuesto",
     "instrucciones": [
-      "De pie con una mancuerna en cada mano.",
-      "Da un paso largo al frente y baja hasta que ambas rodillas queden a unos 90°.",
-      "Empuja con la pierna delantera para volver y alterna."
+      "De pie, con una mancuerna en cada mano a los lados del cuerpo.",
+      "Da un paso largo hacia delante.",
+      "Baja hasta que la rodilla de atrás casi toque el suelo y la de delante forme unos 90°.",
+      "Mantén el torso recto y la rodilla de delante en la línea del pie.",
+      "Empuja con el pie de delante para volver y alterna las piernas."
     ],
-    "erroresComunes": ["Paso muy corto", "Rodilla delantera hacia adentro"],
+    "erroresComunes": ["Dar un paso demasiado corto", "Dejar que la rodilla de delante se vaya hacia dentro", "Inclinar el torso hacia delante"],
     "alternativas": ["sentadilla_bulgara", "sentadilla_peso_corporal"],
     "fotos": true
   },
@@ -503,11 +564,13 @@
     "equipo": "mancuernas",
     "tipo": "compuesto",
     "instrucciones": [
-      "Apoya el empeine del pie trasero en un banco.",
-      "Baja con la pierna delantera hasta que el muslo quede paralelo.",
-      "Sube empujando con el talón delantero. Termina las reps y cambia de pierna."
+      "Ponte de espaldas a un banco y apoya el empeine de un pie sobre él.",
+      "Adelanta el otro pie lo suficiente para bajar cómodo, con una mancuerna en cada mano.",
+      "Baja en vertical doblando la rodilla de delante.",
+      "Para cuando el muslo de delante quede paralelo al suelo.",
+      "Sube empujando con el pie de delante; haz todas las repeticiones y cambia de pierna."
     ],
-    "erroresComunes": ["Pie delantero demasiado cerca del banco", "Perder el equilibrio por ir rápido"],
+    "erroresComunes": ["Poner el pie de delante demasiado cerca del banco", "Empujar con la pierna de atrás", "Dejar que la rodilla se vaya hacia dentro"],
     "alternativas": ["zancadas", "sentadilla_goblet"],
     "fotos": true
   },
@@ -518,8 +581,14 @@
     "gruposSecundarios": [],
     "equipo": "gym",
     "tipo": "accesorio",
-    "instrucciones": ["Siéntate en la máquina con el rodillo sobre los tobillos.", "Estira las piernas hasta arriba y aprieta un segundo.", "Baja lento."],
-    "erroresComunes": ["Dar patadas con impulso", "Levantar la cadera del asiento"],
+    "instrucciones": [
+      "Ajusta la máquina para que la rodilla quede a la altura del eje.",
+      "Pon el rodillo sobre los tobillos y agárrate a los lados del asiento.",
+      "Estira las piernas hasta que queden casi rectas.",
+      "Aprieta el cuádriceps arriba un instante.",
+      "Baja despacio sin dejar caer el peso."
+    ],
+    "erroresComunes": ["Dar impulso con la cadera", "Bajar de golpe", "Levantar los glúteos del asiento"],
     "alternativas": ["sentadilla_bulgara"],
     "fotos": true
   },
@@ -531,12 +600,13 @@
     "equipo": "gym",
     "tipo": "compuesto",
     "instrucciones": [
-      "De pie con la barra, rodillas apenas flexionadas.",
-      "Lleva la cadera atrás bajando la barra pegada a las piernas, espalda recta.",
-      "Baja hasta sentir estiramiento en los isquios (por debajo de las rodillas).",
-      "Sube empujando la cadera hacia adelante."
+      "De pie con la barra en las manos a la altura de los muslos y los pies al ancho de la cadera.",
+      "Dobla un poco las rodillas y mantenlas así.",
+      "Lleva la cadera hacia atrás y baja la barra pegada a las piernas, con la espalda recta.",
+      "Baja hasta sentir tensión fuerte en la parte de atrás del muslo (sobre la mitad de la espinilla).",
+      "Sube empujando la cadera hacia delante y aprieta los glúteos arriba."
     ],
-    "erroresComunes": ["Redondear la espalda", "Doblar demasiado las rodillas (se vuelve sentadilla)"],
+    "erroresComunes": ["Redondear la espalda", "Doblar demasiado las rodillas y convertirlo en sentadilla", "Alejar la barra de las piernas"],
     "alternativas": ["rumano_mancuernas", "curl_femoral"],
     "fotos": true
   },
@@ -548,11 +618,13 @@
     "equipo": "mancuernas",
     "tipo": "compuesto",
     "instrucciones": [
-      "De pie con una mancuerna en cada mano frente a los muslos.",
-      "Lleva la cadera atrás bajando las mancuernas pegadas a las piernas.",
-      "Sube empujando la cadera adelante y aprieta glúteos."
+      "De pie, con una mancuerna en cada mano delante de los muslos.",
+      "Dobla un poco las rodillas y mantenlas así.",
+      "Lleva la cadera hacia atrás y baja las mancuernas pegadas a las piernas, con la espalda recta.",
+      "Baja hasta sentir tensión en la parte de atrás del muslo.",
+      "Sube empujando la cadera hacia delante y aprieta los glúteos."
     ],
-    "erroresComunes": ["Redondear la espalda", "Alejar las mancuernas del cuerpo"],
+    "erroresComunes": ["Redondear la espalda", "Separar las mancuernas de las piernas", "Doblar demasiado las rodillas"],
     "alternativas": ["peso_muerto_rumano", "puente_gluteo"],
     "fotos": true
   },
@@ -564,11 +636,13 @@
     "equipo": "gym",
     "tipo": "accesorio",
     "instrucciones": [
-      "Acuéstate o siéntate en la máquina con el rodillo sobre los tobillos.",
-      "Flexiona las rodillas llevando los talones hacia los glúteos.",
-      "Regresa lento."
+      "Ajusta la máquina para que la rodilla quede a la altura del eje.",
+      "Coloca el rodillo justo por encima de los talones.",
+      "Dobla las rodillas llevando los talones hacia los glúteos.",
+      "Aprieta la parte de atrás del muslo un instante.",
+      "Vuelve despacio hasta casi estirar las piernas."
     ],
-    "erroresComunes": ["Levantar la cadera", "Soltar el peso de golpe"],
+    "erroresComunes": ["Levantar la cadera", "Usar impulso", "Volver de golpe"],
     "alternativas": ["rumano_mancuernas"],
     "fotos": true
   },
@@ -580,11 +654,13 @@
     "equipo": "gym",
     "tipo": "compuesto",
     "instrucciones": [
-      "Apoya la parte alta de la espalda en un banco y la barra sobre la cadera (con almohadilla).",
-      "Pies apoyados, empuja la cadera hacia arriba hasta alinear rodillas, cadera y hombros.",
-      "Aprieta los glúteos un segundo y baja controlado."
+      "Siéntate en el suelo con la parte alta de la espalda apoyada en un banco.",
+      "Pon la barra sobre la cadera (con una almohadilla) y los pies apoyados al ancho de la cadera.",
+      "Empuja con los talones y sube la cadera hasta que el cuerpo quede recto de hombros a rodillas.",
+      "Aprieta los glúteos arriba un segundo, con la barbilla un poco metida.",
+      "Baja controlado sin apoyar del todo los glúteos en el suelo."
     ],
-    "erroresComunes": ["Arquear la espalda baja arriba", "Pies demasiado lejos o cerca"],
+    "erroresComunes": ["Arquear la zona lumbar arriba", "Pies demasiado lejos o demasiado cerca", "No subir del todo"],
     "alternativas": ["puente_gluteo", "rumano_mancuernas"],
     "fotos": true
   },
@@ -596,11 +672,13 @@
     "equipo": "peso_corporal",
     "tipo": "accesorio",
     "instrucciones": [
-      "Acostado boca arriba, rodillas flexionadas y pies apoyados.",
-      "Sube la cadera apretando los glúteos.",
-      "Mantén un segundo y baja lento. Puedes poner una mancuerna sobre la cadera."
+      "Acuéstate boca arriba con las rodillas dobladas y los pies apoyados al ancho de la cadera.",
+      "Deja los brazos estirados en el suelo a los lados.",
+      "Empuja con los talones y sube la cadera hasta alinear hombros, cadera y rodillas.",
+      "Aprieta los glúteos arriba un segundo.",
+      "Baja despacio y repite."
     ],
-    "erroresComunes": ["Empujar con la espalda baja", "Subir demasiado rápido"],
+    "erroresComunes": ["Arquear la zona lumbar", "Empujar con las puntas de los pies", "Subir y bajar demasiado rápido"],
     "alternativas": ["hip_thrust"],
     "fotos": true
   },
@@ -612,11 +690,13 @@
     "equipo": "mancuernas",
     "tipo": "accesorio",
     "instrucciones": [
-      "De pie en el borde de un escalón con una mancuerna en la mano.",
-      "Sube en puntas lo más alto posible.",
-      "Baja lento hasta sentir estiramiento en el gemelo."
+      "De pie, con una mancuerna en cada mano. Si puedes, apoya las puntas en un escalón.",
+      "Deja los talones por debajo del nivel del escalón para estirar.",
+      "Sube de puntillas lo más alto que puedas.",
+      "Aguanta arriba un segundo.",
+      "Baja despacio hasta sentir estiramiento en el gemelo."
     ],
-    "erroresComunes": ["Rebotar abajo", "Hacer medio recorrido"],
+    "erroresComunes": ["Rebotar abajo", "Hacer medio recorrido", "Doblar las rodillas para ayudarte"],
     "alternativas": [],
     "fotos": true
   },
@@ -628,11 +708,13 @@
     "equipo": "peso_corporal",
     "tipo": "accesorio",
     "instrucciones": [
-      "Apóyate en antebrazos y puntas de los pies.",
-      "Cuerpo recto: aprieta abdomen y glúteos.",
-      "Mantén la posición el tiempo indicado respirando normal."
+      "Apoya los antebrazos en el suelo con los codos bajo los hombros.",
+      "Estira las piernas atrás y apóyate en las puntas de los pies.",
+      "Forma una línea recta de la cabeza a los talones.",
+      "Aprieta abdomen y glúteos y respira con normalidad.",
+      "Aguanta el tiempo indicado sin perder la postura."
     ],
-    "erroresComunes": ["Dejar caer la cadera", "Subir demasiado la cadera", "Aguantar la respiración"],
+    "erroresComunes": ["Dejar caer la cadera", "Subir mucho los glúteos", "Aguantar la respiración", "Mirar hacia delante y cargar el cuello"],
     "alternativas": ["dead_bug"],
     "fotos": true
   },
@@ -644,11 +726,13 @@
     "equipo": "peso_corporal",
     "tipo": "accesorio",
     "instrucciones": [
-      "Acostado boca arriba, brazos al techo y rodillas a 90° en el aire.",
-      "Pega la espalda baja al suelo y estira un brazo y la pierna contraria.",
-      "Vuelve al centro y alterna lados."
+      "Acuéstate boca arriba con los brazos estirados hacia el techo.",
+      "Sube las piernas con las rodillas dobladas a 90°.",
+      "Pega la zona lumbar al suelo y aprieta el abdomen.",
+      "Estira despacio un brazo hacia atrás y la pierna contraria hacia delante, sin tocar el suelo.",
+      "Vuelve al centro y repite con el otro lado."
     ],
-    "erroresComunes": ["Despegar la espalda baja del suelo", "Ir demasiado rápido"],
+    "erroresComunes": ["Despegar la zona lumbar del suelo", "Moverse demasiado rápido", "Aguantar la respiración"],
     "alternativas": ["plancha", "crunch"],
     "fotos": true
   },
@@ -660,11 +744,13 @@
     "equipo": "peso_corporal",
     "tipo": "accesorio",
     "instrucciones": [
-      "Acostado boca arriba, rodillas flexionadas y manos en el pecho.",
-      "Sube los hombros del suelo enrollando el tronco.",
-      "Baja lento sin apoyar del todo la cabeza."
+      "Acuéstate boca arriba con las rodillas dobladas y los pies en el suelo.",
+      "Pon las manos en el pecho o tocando las sienes, sin tirar del cuello.",
+      "Sube los hombros del suelo acercando las costillas a la cadera.",
+      "Aprieta el abdomen arriba un instante.",
+      "Baja despacio sin apoyar del todo la cabeza."
     ],
-    "erroresComunes": ["Tirar del cuello con las manos", "Usar impulso"],
+    "erroresComunes": ["Tirar del cuello con las manos", "Subir con impulso", "Despegar la zona lumbar"],
     "alternativas": ["elevacion_piernas", "dead_bug"],
     "fotos": true
   },
@@ -676,11 +762,13 @@
     "equipo": "peso_corporal",
     "tipo": "accesorio",
     "instrucciones": [
-      "Acostado boca arriba con las manos bajo los glúteos.",
-      "Sube las piernas juntas hasta la vertical.",
-      "Baja lento sin que la espalda baja se despegue del suelo."
+      "Acuéstate boca arriba con las piernas estiradas y las manos bajo los glúteos.",
+      "Pega la zona lumbar al suelo y aprieta el abdomen.",
+      "Sube las piernas juntas hasta que queden verticales.",
+      "Baja despacio sin que los pies toquen el suelo.",
+      "Si es muy difícil, hazlo con las rodillas dobladas."
     ],
-    "erroresComunes": ["Arquear la espalda baja", "Dejar caer las piernas"],
+    "erroresComunes": ["Arquear la zona lumbar al bajar", "Bajar las piernas de golpe", "Usar impulso"],
     "alternativas": ["crunch", "dead_bug"],
     "fotos": true
   },
