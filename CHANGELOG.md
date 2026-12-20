@@ -2,6 +2,15 @@
 
 Formato: fecha, Agregado / Cambiado / Corregido. Versiones con [semver](https://semver.org/lang/es/); 0.x = fase de desarrollo.
 
+## [0.12.0] - 2026-12-20
+### Agregado
+- 19 máquinas del gym en la biblioteca (pec deck, hack squat, curl femoral sentado, laterales en polea, etc.), con fotos.
+- Registrar en libras por ejercicio: botón kg | lb en cada tarjeta de Entrenar. Todo se sigue guardando en kg.
+- Ayuda del RPE: «RPE ?» explica qué significa cada número.
+### Cambiado
+- Técnica más completa en los 62 ejercicios: 5 pasos y 3–4 errores comunes.
+- Rutinas para ganar músculo: el generador usa las máquinas y prioriza ejercicios con el músculo estirado (curl femoral sentado, tríceps sobre la cabeza, laterales en polea). Full Body B suma laterales. Aplica al regenerar la rutina.
+
 ## [0.11.0] - 2026-11-17
 ### Agregado
 - Pago del gym en Perfil: registras el pago (hoy u otra fecha, monto opcional) y ves cuándo vence y cuántos días faltan. Aviso en Entrenar 3 días antes o si ya venció.
