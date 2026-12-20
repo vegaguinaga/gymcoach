@@ -110,6 +110,16 @@ describe('generarRutina', () => {
     }
   })
 
+  it('para hipertrofia prioriza ejercicios con el músculo estirado y máquinas estables; sin gym usa mancuernas', () => {
+    const ids = (r: ReturnType<typeof generarRutina>) => new Set(r.dias.flatMap((d) => d.ejercicios.map((e) => e.ejercicioId)))
+    const gym = ids(generarRutina(perfil({ diasPorSemana: 4, minutosPorSesion: 90 }), biblioteca))
+    for (const id of ['curl_femoral_sentado', 'laterales_polea', 'triceps_cuerda_cabeza', 'pec_deck', 'hack_squat'])
+      expect(gym.has(id), id).toBe(true)
+    const casa = ids(generarRutina(perfil({ diasPorSemana: 4, minutosPorSesion: 90, equipo: ['mancuernas', 'peso_corporal'] }), biblioteca))
+    expect(casa.has('elevaciones_laterales')).toBe(true)
+    expect(casa.has('press_frances')).toBe(true)
+  })
+
   it('en pérdida de grasa sugiere cardio al final; en otros objetivos no', () => {
     expect(generarRutina(perfil({ objetivo: 'perder_grasa' }), biblioteca).dias[0].cardioMin).toBe(15)
     expect(generarRutina(perfil({ objetivo: 'musculo' }), biblioteca).dias[0].cardioMin).toBeUndefined()

@@ -9,11 +9,12 @@ export const MAX_DIAS_PRINCIPIANTE = 5
 
 // --- Patrones de movimiento: ids en orden de preferencia (se elige el primero con el equipo disponible) ---
 const CUAD = ['sentadilla', 'sentadilla_goblet', 'sentadilla_peso_corporal']
-const CUAD_2 = ['prensa', 'sentadilla_bulgara', 'zancadas', 'sentadilla_goblet', 'sentadilla_peso_corporal']
+const CUAD_2 = ['hack_squat', 'prensa', 'sentadilla_bulgara', 'zancadas', 'sentadilla_goblet', 'sentadilla_peso_corporal']
 const CUAD_ACC = ['extension_cuadriceps', 'zancadas', 'sentadilla_bulgara', 'sentadilla_peso_corporal']
 const BISAGRA = ['peso_muerto_rumano', 'rumano_mancuernas', 'puente_gluteo']
 const GLUTEO = ['hip_thrust', 'rumano_mancuernas', 'puente_gluteo']
-const ISQUIO_ACC = ['curl_femoral', 'rumano_mancuernas', 'puente_gluteo']
+// Sentado estira más el isquio (cadera flexionada) que tumbado: más estímulo de hipertrofia
+const ISQUIO_ACC = ['curl_femoral_sentado', 'curl_femoral', 'rumano_mancuernas', 'puente_gluteo']
 const EMPUJE_H = ['press_banca', 'press_mancuernas', 'flexiones']
 const EMPUJE_H_2 = ['press_inclinado_mancuernas', 'press_mancuernas', 'press_banca', 'flexiones']
 const EMPUJE_V = ['press_militar', 'press_hombro_mancuernas', 'pike_pushup']
@@ -21,15 +22,18 @@ const EMPUJE_V_2 = ['press_hombro_mancuernas', 'press_militar', 'pike_pushup']
 const TIRON_H = ['remo_barra', 'remo_mancuerna', 'remo_invertido']
 const TIRON_H_2 = ['remo_mancuerna', 'remo_polea', 'remo_barra', 'remo_invertido']
 const TIRON_V = ['jalon_pecho', 'dominadas', 'remo_invertido']
-const TIRON_V_2 = ['dominadas', 'jalon_pecho', 'remo_invertido']
-const PECHO_ACC = ['aperturas_mancuernas', 'cruce_poleas', 'flexiones']
-const HOMBRO_ACC = ['elevaciones_laterales', 'face_pull', 'pajaros']
+// El jalón permite ajustar la carga; las dominadas quedan si no hay máquina
+const TIRON_V_2 = ['jalon_estrecho', 'dominadas', 'jalon_pecho', 'remo_invertido']
+const PECHO_ACC = ['pec_deck', 'cruce_poleas', 'aperturas_mancuernas', 'flexiones']
+// La polea mantiene tensión abajo, donde la mancuerna no carga el deltoides
+const HOMBRO_ACC = ['laterales_polea', 'elevaciones_laterales', 'face_pull', 'pajaros']
 const POSTERIOR = ['face_pull', 'pajaros']
 const BICEPS = ['curl_barra', 'curl_mancuernas', 'curl_martillo']
 const BICEPS_2 = ['curl_martillo', 'curl_mancuernas', 'curl_barra']
 const TRICEPS = ['extension_polea', 'press_frances', 'fondos_banco']
-const TRICEPS_2 = ['press_frances', 'extension_polea', 'fondos_banco']
-const GEMELOS = ['elevacion_gemelos']
+// Sobre la cabeza estira la cabeza larga del tríceps
+const TRICEPS_2 = ['triceps_cuerda_cabeza', 'press_frances', 'extension_polea', 'fondos_banco']
+const GEMELOS = ['elevacion_gemelos', 'gemelos_prensa', 'gemelos_sentado']
 // La plancha se mide en segundos (ver medida.ts): se prescribe en segundos en lugar de reps
 const CORE = ['plancha', 'dead_bug', 'crunch', 'elevacion_piernas']
 const CORE_2 = ['elevacion_piernas', 'crunch', 'dead_bug']
@@ -46,7 +50,7 @@ const FULL_A: Plantilla = {
 }
 const FULL_B: Plantilla = {
   nombre: 'Full Body B',
-  huecos: [CUAD_2, TIRON_V, EMPUJE_H_2, EMPUJE_V, GLUTEO, TRICEPS, CORE_2],
+  huecos: [CUAD_2, TIRON_V, EMPUJE_H_2, EMPUJE_V, GLUTEO, TRICEPS, HOMBRO_ACC, CORE_2],
 }
 const TORSO_A: Plantilla = {
   nombre: 'Torso A',
