@@ -105,7 +105,7 @@
 
 ## Fase 13 (en curso)
 - **3 días = Empuje / Tirón / Pierna** (2026-12-28, pedido del usuario): plantillas `PUSH_3`, `PULL_3` y `PIERNA_3` con 7 huecos cada una (≈ 9 series de pecho, 12 de espalda y 9 de cuádriceps a 60 min). Cada grupo se entrena 1×/semana. 2 días sigue en Full Body A/B. Ya no hay días repetidos en los splits generados.
-- **Orden de los ejercicios**: en todas las rutinas generadas van primero los analíticos (accesorios), después los compuestos pesados y el core al final. El recorte por tiempo no cambió (se quitan antes los accesorios). Solo afecta a rutinas nuevas: hay que regenerar en Rutina. Con test.
+- **Orden de los ejercicios**: en todas las rutinas generadas van primero los compuestos, después los analíticos y el core al final. Se probó poner los analíticos primero (preagotamiento), pero se revirtió el mismo día: los estudios no muestran más músculo, el ejercicio que va primero gana más fuerza y, con los compuestos cansados, la progresión y el aviso de descarga (que miran su 1RM) leerían una falsa pérdida de fuerza. El recorte por tiempo no cambió. Solo afecta a rutinas nuevas: hay que regenerar en Rutina. Con test.
 
 ## Siguiente
 Por definir. Pendiente: probar en el teléfono el botón kg | lb, la ayuda del RPE y una rutina regenerada con la selección nueva; la instalación en iOS; el cronómetro de la plancha y el formulario de medidas. Revisar `npm audit` cuando salga una versión nueva de vite-plugin-pwa/workbox.

@@ -30,7 +30,7 @@ description: Úsala al trabajar en el generador de rutinas, las recomendaciones 
 - Récord personal: mayor 1RM estimado y mayor peso × reps por ejercicio.
 
 ## Seguridad (mostrar en la app)
-- Orden del día: primero los analíticos (accesorios), después los compuestos pesados y el core al final.
+- Orden del día: primero los compuestos, después los analíticos (accesorios) y el core al final. No usar preagotamiento: no da más músculo, quita fuerza a los compuestos y confunde la progresión y el aviso de descarga.
 - Calentamiento de 5–10 min y series de aproximación antes de los compuestos.
 - Avisar: "Si sientes dolor agudo, detente". La app no sustituye a un profesional.
 - Priorizar la técnica: los ejercicios nuevos empiezan liviano (RPE 6).

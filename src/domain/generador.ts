@@ -181,8 +181,8 @@ export function generarRutina(perfil: Profile, ejercicios: Exercise[], ahora = n
   const maxSeries = seriesDisponibles(perfil.minutosPorSesion, cardioMin)
   const { nombre, semana, seriesAccesorio } = plantillasPara(perfil.diasPorSemana)
 
-  // Analíticos primero (preagotan el músculo) y los pesados después; el core queda al final para no cansar el tronco
-  const orden = (id: string) => (porId.get(id)?.grupoPrincipal === 'core' ? 2 : esCompuesto(id) ? 1 : 0)
+  // Compuestos primero (más fuerza y técnica sin fatiga; la progresión mira su 1RM), después analíticos y el core al final
+  const orden = (id: string) => (porId.get(id)?.grupoPrincipal === 'core' ? 2 : esCompuesto(id) ? 0 : 1)
   const usadosSemana = new Set<string>()
   const dias = semana.map((plantilla): DiaRutina => {
     const usadosDia = new Set<string>()

@@ -125,15 +125,15 @@ describe('generarRutina', () => {
     expect(generarRutina(perfil({ objetivo: 'musculo' }), biblioteca).dias[0].cardioMin).toBeUndefined()
   })
 
-  it('ordena cada día: analíticos primero, después los pesados y el core al final', () => {
+  it('ordena cada día: compuestos primero, después analíticos y el core al final', () => {
     for (const dias of [2, 3, 4, 5]) {
       for (const d of generarRutina(perfil({ diasPorSemana: dias }), biblioteca).dias) {
         const tipos = d.ejercicios.map((e) => {
           const ej = porId.get(e.ejercicioId)!
-          return ej.grupoPrincipal === 'core' ? 2 : ej.tipo === 'compuesto' ? 1 : 0
+          return ej.grupoPrincipal === 'core' ? 2 : ej.tipo === 'compuesto' ? 0 : 1
         })
         expect(tipos, `${d.nombre} con ${dias} días`).toEqual([...tipos].sort())
-        expect(tipos[0], d.nombre).toBe(0) // todos los días tienen algún analítico
+        expect(tipos[0], d.nombre).toBe(0) // todos los días empiezan con un compuesto
       }
     }
   })
