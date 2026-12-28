@@ -2,6 +2,12 @@
 
 Formato: fecha, Agregado / Cambiado / Corregido. Versiones con [semver](https://semver.org/lang/es/); 0.x = fase de desarrollo.
 
+## [0.13.0] - 2026-12-28
+### Cambiado
+- Rutinas de 3 días: ahora son Empuje / Tirón / Pierna (antes Full Body A/B/A), con 7 ejercicios por día. 2 días sigue en Full Body.
+- Orden de los ejercicios en las rutinas generadas: primero los compuestos, después los analíticos y el core al final.
+- Aplica al regenerar la rutina.
+
 ## [0.12.0] - 2026-12-20
 ### Agregado
 - 19 máquinas del gym en la biblioteca (pec deck, hack squat, curl femoral sentado, laterales en polea, etc.), con fotos.

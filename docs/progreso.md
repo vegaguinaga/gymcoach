@@ -1,6 +1,11 @@
 # Progreso de GymCoach
 
-## Estado actual: Fase 12 completada (2026-12-20) · v0.12.0
+## Estado actual: Fase 13 completada (2026-12-28) · v0.13.0
+- **3 días = Empuje / Tirón / Pierna** (2026-12-28, pedido del usuario): plantillas `PUSH_3`, `PULL_3` y `PIERNA_3` con 7 huecos cada una (≈ 9 series de pecho, 12 de espalda y 9 de cuádriceps a 60 min). Cada grupo se entrena 1×/semana. 2 días sigue en Full Body A/B. Ya no hay días repetidos en los splits generados.
+- **Orden de los ejercicios**: en todas las rutinas generadas van primero los compuestos, después los analíticos y el core al final. Se probó poner los analíticos primero (preagotamiento), pero se revirtió el mismo día: los estudios no muestran más músculo, el ejercicio que va primero gana más fuerza y, con los compuestos cansados, la progresión y el aviso de descarga (que miran su 1RM) leerían una falsa pérdida de fuerza. El recorte por tiempo no cambió. Solo afecta a rutinas nuevas: hay que regenerar en Rutina. Con test.
+- 193 tests. Comprobado en la página publicada (rutina de 3 días en el orden correcto). En el navegador integrado el service worker no se registra (probable limitación del panel): **comprobar en el teléfono** que llega el aviso de versión nueva.
+
+## Fase 12 (2026-12-20) · v0.12.0
 - **Máquinas del gym del usuario** (2026-11-27): 19 ejercicios nuevos en `exercises.json` (62 en total), con fotos de free-exercise-db. Pecho: press inclinado en máquina, pec deck, press en polea. Espalda: remo en T, pullover en polea, jalón estrecho. Hombro: laterales en polea. Brazos: curl en polea, curl martillo en polea, tríceps con cuerda sobre la cabeza. Pierna: hack squat, curl femoral sentado, abductores (cuenta como glúteo), aductores (como cuádriceps), gemelos sentado, gemelos en prensa, patada de glúteo en polea, sentadilla en Smith. Core: silla romana (peso corporal, como dominadas). El generador no cambió: salen en «⇄ Cambiar» y «Añadir ejercicio».
 - **Libras** (2026-11-27): `kgALb` (redondea a 0.5 lb), `lbAKg` (1 decimal) y `textoPeso` en `unidades.ts`, con tests (ida y vuelta exacta). `Profile.ejerciciosEnLb` (opcional, sin cambio de Dexie; `guardarPerfil` lo conserva) y `alternarLb` en `repos/perfil.ts`. Todo se guarda en kg. En lb, `sugerencia` sube +5 lb y baja −10 % redondeado a 5 lb con textos en lb, y `seriesCalentamiento` redondea a 5 lb (con tests). `empezarSesion` lee la lista del perfil y `cambiarEjercicioEnSesion` recibe `enLb`. UI: botón **kg | lb** en cada tarjeta de Entrenar (no en peso corporal ni por tiempo). Al cambiarlo se rehace el texto de la sugerencia (salvo en descarga). Progreso, historial y edición siguen en kg.
 - **Ayuda del RPE**: «RPE ?» en la cabecera de las series abre `AyudaRpe` (10 = ninguna rep más … 6 = 4 o más, y el objetivo de hoy).
@@ -103,12 +108,8 @@
 - Primer test de dominio: `redondearKg` (`src/domain/unidades.ts`).
 - Build: JS inicial ≈ 69 KB gzip.
 
-## Fase 13 (en curso)
-- **3 días = Empuje / Tirón / Pierna** (2026-12-28, pedido del usuario): plantillas `PUSH_3`, `PULL_3` y `PIERNA_3` con 7 huecos cada una (≈ 9 series de pecho, 12 de espalda y 9 de cuádriceps a 60 min). Cada grupo se entrena 1×/semana. 2 días sigue en Full Body A/B. Ya no hay días repetidos en los splits generados.
-- **Orden de los ejercicios**: en todas las rutinas generadas van primero los compuestos, después los analíticos y el core al final. Se probó poner los analíticos primero (preagotamiento), pero se revirtió el mismo día: los estudios no muestran más músculo, el ejercicio que va primero gana más fuerza y, con los compuestos cansados, la progresión y el aviso de descarga (que miran su 1RM) leerían una falsa pérdida de fuerza. El recorte por tiempo no cambió. Solo afecta a rutinas nuevas: hay que regenerar en Rutina. Con test.
-
 ## Siguiente
-Por definir. Pendiente: probar en el teléfono el botón kg | lb, la ayuda del RPE y una rutina regenerada con la selección nueva; la instalación en iOS; el cronómetro de la plancha y el formulario de medidas. Revisar `npm audit` cuando salga una versión nueva de vite-plugin-pwa/workbox.
+Por definir. Pendiente: probar en el teléfono el botón kg | lb, la ayuda del RPE y una rutina regenerada (Empuje / Tirón / Pierna con 3 días); la instalación en iOS; el cronómetro de la plancha y el formulario de medidas. Revisar `npm audit` cuando salga una versión nueva de vite-plugin-pwa/workbox.
 
 ## Notas
 - **Publicada en https://vegaguinaga.github.io/gymcoach/** (GitHub Pages, repo público). `.github/workflows/deploy.yml` corre los tests y el build con `BASE_PATH=/gymcoach/` en cada push a `main` y despliega. En local la base sigue siendo `/`.
