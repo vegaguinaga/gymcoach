@@ -30,9 +30,9 @@ function seriesPrincipales(rutina: ReturnType<typeof generarRutina>, grupo: stri
 }
 
 describe('split según días', () => {
-  it('2–3 días: Full Body A/B alternadas', () => {
+  it('2 días: Full Body A/B; 3 días: Empuje / Tirón / Pierna', () => {
     expect(plantillasPara(2).semana.map((p) => p.nombre)).toEqual(['Full Body A', 'Full Body B'])
-    expect(plantillasPara(3).semana.map((p) => p.nombre)).toEqual(['Full Body A', 'Full Body B', 'Full Body A'])
+    expect(plantillasPara(3).semana.map((p) => p.nombre)).toEqual(['Empuje', 'Tirón', 'Pierna'])
   })
   it('4 días: Torso / Pierna ×2', () => {
     expect(plantillasPara(4).semana.map((p) => p.nombre)).toEqual(['Torso A', 'Pierna A', 'Torso B', 'Pierna B'])
@@ -125,11 +125,17 @@ describe('generarRutina', () => {
     expect(generarRutina(perfil({ objetivo: 'musculo' }), biblioteca).dias[0].cardioMin).toBeUndefined()
   })
 
-  it('los días repetidos son copias independientes', () => {
-    const r = generarRutina(perfil({ diasPorSemana: 3 }), biblioteca)
-    expect(r.dias[0]).toEqual(r.dias[2])
-    r.dias[0].ejercicios[0].series = 99
-    expect(r.dias[2].ejercicios[0].series).not.toBe(99)
+  it('ordena cada día: analíticos primero, después los pesados y el core al final', () => {
+    for (const dias of [2, 3, 4, 5]) {
+      for (const d of generarRutina(perfil({ diasPorSemana: dias }), biblioteca).dias) {
+        const tipos = d.ejercicios.map((e) => {
+          const ej = porId.get(e.ejercicioId)!
+          return ej.grupoPrincipal === 'core' ? 2 : ej.tipo === 'compuesto' ? 1 : 0
+        })
+        expect(tipos, `${d.nombre} con ${dias} días`).toEqual([...tipos].sort())
+        expect(tipos[0], d.nombre).toBe(0) // todos los días tienen algún analítico
+      }
+    }
   })
 })
 
@@ -165,7 +171,9 @@ describe('tiempo', () => {
 
 describe('cambiar un ejercicio de la rutina', () => {
   const p = perfil({ diasPorSemana: 3, minutosPorSesion: 90, equipo: ['gym', 'mancuernas', 'peso_corporal'] })
-  const rutina = { ...generarRutina(p, biblioteca), id: 1 }
+  // Un día repetido (como con «Añadir un día») para probar que el cambio llega a los dos
+  const base = generarRutina(p, biblioteca)
+  const rutina = { ...base, id: 1, dias: [...base.dias, structuredClone(base.dias[0])] }
 
   it('opcionesDeCambio: alternativas primero, con el equipo del perfil y sin repetir el día', () => {
     const dia = rutina.dias[0]
@@ -180,11 +188,11 @@ describe('cambiar un ejercicio de la rutina', () => {
   })
 
   it('cambia en todos los días con el mismo nombre, conserva series y ajusta la prescripción', () => {
-    expect(rutina.dias[0].nombre).toBe(rutina.dias[2].nombre)
+    expect(rutina.dias[0].nombre).toBe(rutina.dias[3].nombre)
     const viejo = rutina.dias[0].ejercicios[0]
     const nuevo = porId.get('curl_barra')!
     const r = cambiarEjercicio(rutina, 0, 0, nuevo)
-    for (const i of [0, 2]) {
+    for (const i of [0, 3]) {
       expect(r.dias[i].ejercicios[0]).toMatchObject({ ejercicioId: 'curl_barra', series: viejo.series, repsMin: 10, repsMax: 15 })
     }
     expect(r.dias[1]).toEqual(rutina.dias[1])

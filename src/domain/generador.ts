@@ -76,17 +76,30 @@ const PULL: Plantilla = {
   nombre: 'Tirón',
   huecos: [TIRON_V, TIRON_H, POSTERIOR, BICEPS, BICEPS_2],
 }
+// Con 3 días cada grupo se entrena 1 vez: más ejercicios por día para llegar a ~9–12 series semanales
+const PUSH_3: Plantilla = {
+  nombre: 'Empuje',
+  huecos: [EMPUJE_H, EMPUJE_V, EMPUJE_H_2, PECHO_ACC, HOMBRO_ACC, TRICEPS, TRICEPS_2],
+}
+const PULL_3: Plantilla = {
+  nombre: 'Tirón',
+  huecos: [TIRON_V, TIRON_H, TIRON_V_2, TIRON_H_2, POSTERIOR, BICEPS, BICEPS_2],
+}
+const PIERNA_3: Plantilla = {
+  nombre: 'Pierna',
+  huecos: [CUAD, BISAGRA, CUAD_2, CUAD_ACC, ISQUIO_ACC, GEMELOS, CORE],
+}
 
 /** Días que realmente se planifican (2–5). */
 export function diasEfectivos(diasPorSemana: number): number {
   return Math.min(MAX_DIAS_PRINCIPIANTE, Math.max(2, Math.round(diasPorSemana)))
 }
 
-/** Split según días: 2–3 Full Body A/B · 4 Torso/Pierna ×2 · 5 Empuje/Tirón/Pierna + Torso/Pierna. */
+/** Split según días: 2 Full Body A/B · 3 Empuje/Tirón/Pierna · 4 Torso/Pierna ×2 · 5 Empuje/Tirón/Pierna + Torso/Pierna. */
 export function plantillasPara(diasPorSemana: number): { nombre: string; semana: Plantilla[]; seriesAccesorio: number } {
   const dias = diasEfectivos(diasPorSemana)
   if (dias === 2) return { nombre: 'Full Body', semana: [FULL_A, FULL_B], seriesAccesorio: 3 }
-  if (dias === 3) return { nombre: 'Full Body', semana: [FULL_A, FULL_B, FULL_A], seriesAccesorio: 3 }
+  if (dias === 3) return { nombre: 'Empuje / Tirón / Pierna', semana: [PUSH_3, PULL_3, PIERNA_3], seriesAccesorio: 3 }
   if (dias === 4)
     return { nombre: 'Torso / Pierna', semana: [TORSO_A, PIERNA_A, TORSO_B, PIERNA_B], seriesAccesorio: 3 }
   // Con 5 días hay más frecuencia: accesorios a 2 series para no pasar de ~16 series por grupo
@@ -168,12 +181,10 @@ export function generarRutina(perfil: Profile, ejercicios: Exercise[], ahora = n
   const maxSeries = seriesDisponibles(perfil.minutosPorSesion, cardioMin)
   const { nombre, semana, seriesAccesorio } = plantillasPara(perfil.diasPorSemana)
 
-  // Cada plantilla se genera una vez (en 3 días, la A se repite igual)
-  const generados = new Map<Plantilla, DiaRutina>()
+  // Analíticos primero (preagotan el músculo) y los pesados después; el core queda al final para no cansar el tronco
+  const orden = (id: string) => (porId.get(id)?.grupoPrincipal === 'core' ? 2 : esCompuesto(id) ? 1 : 0)
   const usadosSemana = new Set<string>()
-  const dias = semana.map((plantilla) => {
-    const previo = generados.get(plantilla)
-    if (previo) return previo
+  const dias = semana.map((plantilla): DiaRutina => {
     const usadosDia = new Set<string>()
     const planificados: EjercicioPlanificado[] = []
     for (const patron of plantilla.huecos) {
@@ -183,20 +194,15 @@ export function generarRutina(perfil: Profile, ejercicios: Exercise[], ahora = n
       planificados.push(prescripcion(ej, seriesAccesorio))
     }
     planificados.forEach((p) => usadosSemana.add(p.ejercicioId))
-    const dia: DiaRutina = {
+    return {
       nombre: plantilla.nombre,
-      ejercicios: ajustarATiempo(planificados, esCompuesto, maxSeries),
+      // sort es estable: dentro de cada grupo se mantiene el orden de la plantilla
+      ejercicios: ajustarATiempo(planificados, esCompuesto, maxSeries).sort((a, b) => orden(a.ejercicioId) - orden(b.ejercicioId)),
       ...(cardioMin > 0 && { cardioMin }),
     }
-    generados.set(plantilla, dia)
-    return dia
   })
 
-  return {
-    nombre: `${nombre} · ${dias.length} días`,
-    creada: ahora.toISOString(),
-    dias: dias.map((d) => ({ ...d, ejercicios: d.ejercicios.map((e) => ({ ...e })) })),
-  }
+  return { nombre: `${nombre} · ${dias.length} días`, creada: ahora.toISOString(), dias }
 }
 
 // --- Cambiar un ejercicio de la rutina (fase 5) ---
@@ -227,7 +233,7 @@ export function opcionesDeCambio(
 
 /**
  * Cambia el ejercicio en la posición indicada por otro. Se aplica a todos los días con el mismo nombre
- * (ej. Full Body A se repite en 3 días). Conserva las series (el tiempo de la sesión no cambia) y ajusta
+ * (ej. un día copiado con «Añadir un día»). Conserva las series (el tiempo de la sesión no cambia) y ajusta
  * reps, RPE y descanso al tipo del ejercicio nuevo.
  */
 export function cambiarEjercicio(rutina: Routine, diaIndice: number, posicion: number, nuevo: Exercise): Routine {

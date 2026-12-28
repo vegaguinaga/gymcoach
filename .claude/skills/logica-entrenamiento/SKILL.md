@@ -6,7 +6,8 @@ description: Úsala al trabajar en el generador de rutinas, las recomendaciones 
 # Reglas de entrenamiento
 
 ## Selección del split según los días por semana
-- 2–3 días: Full Body (A/B alternadas).
+- 2 días: Full Body (A/B).
+- 3 días: Empuje / Tirón / Pierna (cada grupo 1×/semana, con más ejercicios por día).
 - 4 días: Torso / Pierna ×2.
 - 5–6 días: Push / Pull / Legs (principiantes: máximo 5 días por defecto).
 
@@ -29,6 +30,7 @@ description: Úsala al trabajar en el generador de rutinas, las recomendaciones 
 - Récord personal: mayor 1RM estimado y mayor peso × reps por ejercicio.
 
 ## Seguridad (mostrar en la app)
+- Orden del día: primero los analíticos (accesorios), después los compuestos pesados y el core al final.
 - Calentamiento de 5–10 min y series de aproximación antes de los compuestos.
 - Avisar: "Si sientes dolor agudo, detente". La app no sustituye a un profesional.
 - Priorizar la técnica: los ejercicios nuevos empiezan liviano (RPE 6).
